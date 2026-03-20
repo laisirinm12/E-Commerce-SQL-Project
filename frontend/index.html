@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>E-commerce Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>🛒 E-Commerce Dashboard</h1>
+    <!-- 🔹 CUSTOMER SECTION -->
+    <div class="section">
+        <h3>Select Customer</h3>
+        <select id="mainCustomer" onchange="loadDashboard()"></select>
+
+        <div class="card">
+            <h3>Customer Overview</h3>
+            <p id="customerInfo"></p>
+        </div>
+    </div>
+
+    <!-- 🔹 ACTION SECTION -->
+    <div class="row">
+
+        <!-- PLACE ORDER -->
+        <div class="card">
+            <h3>Place Order</h3>
+
+            <select id="customerSelect"></select>
+            <select id="productSelect"></select>
+            <input id="qty" placeholder="Quantity">
+
+            <div style="margin-top:10px;">
+                <button onclick="placeOrder()">Place Order</button>
+            </div>
+        </div>
+
+        <!-- ADD CUSTOMER -->
+        <div class="card">
+            <h3>Add Customer</h3>
+
+            <input id="name" placeholder="Name">
+            <input id="email" placeholder="Email">
+
+            <button onclick="addCustomer()">Add</button>
+        </div>
+
+    </div>
+
+    <!-- 🔹 ORDER HISTORY -->
+    <div class="section">
+        <h3>Customer Order History</h3>
+
+        <select id="historyCustomer"></select>
+        <button onclick="loadOrders()">View Orders</button>
+
+        <h3 id="totalSpent">Total Spent: ₹0</h3>
+
+        <table id="orderTable">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Price (₹)</th>
+                    <th>Total (₹)</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
